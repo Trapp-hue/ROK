@@ -1,0 +1,1 @@
+function e(e,t){return t?Object.keys(t).sort((e,t)=>t.length-e.length).reduce((e,n)=>e.split(`:`+n).join(String(t[n])),e):e}var t=(t,n)=>e(t,n);export{t};

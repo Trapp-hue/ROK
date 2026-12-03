@@ -1,0 +1,1 @@
+import{Z as e,mt as t,pt as n}from"Dm39xDHK.js";var r=new class{#e=t(``);get name(){return e(this.#e)}set name(e){n(this.#e,e,!0)}constructor(){try{this.name=typeof localStorage<`u`&&localStorage.getItem(`rokhub.map-name`)||``}catch{this.name=``}}set(e){this.name=e.trim().slice(0,32);try{localStorage.setItem(`rokhub.map-name`,this.name)}catch{}}};export{r as t};

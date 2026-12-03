@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#54b0e4" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="google-adsense-account" content="ca-pub-4953964267104266" />
+		<script>
+			try {
+				// The phone tab bar looks like the system's own: iOS glass or Android Material.
+				var ua = navigator.userAgent;
+				document.documentElement.dataset.os = /android/i.test(ua) ? 'android' : /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : 'other';
+				if (!/^\/(?:[a-z]{2}(?:-TW)?\/)?(hub|admin|ask|k\/ark)(\/|$)/.test(location.pathname)) document.documentElement.classList.add('has-tabbar');
+				// ?embed=1: a tool shown inside Ask RokHub, without the site around it.
+				if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('embed');
+				var lang = localStorage.getItem('rokhub:locale');
+				var st = JSON.parse(localStorage.getItem('rokhub:stage') || 'null');
+				if (st && st.key && st.on !== false) document.documentElement.dataset.stage = st.key;
+				// A language address (/de/...) is already prerendered in that language: it wins
+				// over the remembered one and nothing waits. Keep this list in step with LOCALES.
+				var inUrl = /^\/(zh-TW|zh|ja|ko|vi|th|id|tr|ru|pt|es|fr|de|it|pl|ms|ar)(\/|$)/.test(location.pathname);
+				if (lang && lang !== 'en' && !inUrl) {
+					document.documentElement.lang = lang;
+					if (lang === 'ar') document.documentElement.dir = 'rtl';
+					document.documentElement.classList.add('i18n-wait');
+					setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 2500);
+				}
+			} catch (e) {}
+		</script>
+		<style>
+			.i18n-wait body > div:last-child { visibility: hidden; }
+			html[data-stage] .stage-question { display: none; }
+			html.embed .site-chrome, html.embed .site-backdrop, html.embed .embed-hide { display: none !important; }
+			html[data-stage='early'] [data-stage-pill='early']:not([data-hub]), html[data-stage='kvk1'] [data-stage-pill='kvk1']:not([data-hub]), html[data-stage='kvk2'] [data-stage-pill='kvk2']:not([data-hub]), html[data-stage='kvk3'] [data-stage-pill='kvk3']:not([data-hub]), html[data-stage='soc'] [data-stage-pill='soc']:not([data-hub]) { background: #54b0e4; color: #fff; }
+			html[data-stage='early'] [data-stage-pill='early'][data-hub]:not([data-live]), html[data-stage='kvk1'] [data-stage-pill='kvk1'][data-hub]:not([data-live]), html[data-stage='kvk2'] [data-stage-pill='kvk2'][data-hub]:not([data-live]), html[data-stage='kvk3'] [data-stage-pill='kvk3'][data-hub]:not([data-live]), html[data-stage='soc'] [data-stage-pill='soc'][data-hub]:not([data-live]) { background: rgba(255,255,255,.09); color: #fff; }
+			html[data-stage] [data-stage-pill='current']:not([data-live]) { background: transparent; box-shadow: none; color: #969ba6; }
+		</style>
+		<link href="/_app/immutable/entry/start.BhlIJK36.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CdTFAsMF.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CBR4u4gY.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Dm39xDHK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CSkGYr0-.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/yJEVmVe5.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DKt0DVp1.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DYrviY11.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.DQs5J93f.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bjxln0Cx.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.AGAUGcxD.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/hiH85b1F.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CcjVVWA-.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BB7X_hIB.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/27NujkdU.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B82FByd_.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bq4Lgvg5.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BW4M5IQA.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/gHuFHR0O.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/gzr1aT1p.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/PgCjgkbs.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/_L5RetLk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CWf2pdKI.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/ClhzW6Z6.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D_Pg2FtP.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Jf6D_ANn.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DoBQLt-4.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DzfN8dve.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/2N9DMtdE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Hda-jFGB.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CNN7urk_.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/WEgI0er7.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CDFKPM-I.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B6jsmZfm.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DmLHxqwN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DELVPuOA.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B6LMEZUD.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CJp82YVj.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DiSJ0L1Z.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DnYm-GNz.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BN-pdIqN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/By7Vb69t.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CDxSkV_1.js" rel="modulepreload">
+		
+		<link href="/_app/immutable/assets/GovernorSwitcher.oWim7ABN.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/LandMap.DugUFc4g.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/ToolArt.Dq_Y_Nre.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.D-2HxNAd.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_1mx5uho = {
+						base: "",
+						version: "1796249721795"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/_app/immutable/entry/start.BhlIJK36.js").then(async (kit) => {
+						kit.init(__sveltekit_1mx5uho);
+						const app = await import("/_app/immutable/entry/app.DQs5J93f.js");
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,1 @@
+var e=[{key:`p50`,ap:50,image:`/game/common/ap_50.webp`,tint:`#50c878`},{key:`p100`,ap:100,image:`/game/common/ap_100.webp`,tint:`#4fa3e8`},{key:`p500`,ap:500,image:`/game/common/ap_500.webp`,tint:`#b07cff`},{key:`p1000`,ap:1e3,image:`/game/common/ap_1000.webp`,tint:`#f2a33a`}],t=t=>e.reduce((e,n)=>e+Math.floor(t[n.key]||0)*n.ap,0);export{t as n,e as t};

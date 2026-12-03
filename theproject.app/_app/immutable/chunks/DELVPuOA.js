@@ -1,0 +1,1 @@
+import"DYrviY11.js";import{t as e}from"B6LMEZUD.js";async function t(t,n){let r=await t(`/api/v1${n}`,{headers:{Accept:`application/json`}});return r.ok||e(r.status,r.status===404?`Not found`:`Could not load this page`),r.json()}export{t};

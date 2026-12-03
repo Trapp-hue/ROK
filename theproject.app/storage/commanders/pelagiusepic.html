@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#54b0e4" />
+		<meta name="color-scheme" content="dark" />
+		<script>
+			try {
+				if (sessionStorage.getItem('rokhub:intro')) document.documentElement.classList.add('no-intro');
+				// ?embed=1: a tool shown inside Ask RokHub, without the site around it.
+				if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('embed', 'no-intro');
+				var lang = localStorage.getItem('rokhub:locale');
+				var st = JSON.parse(localStorage.getItem('rokhub:stage') || 'null');
+				if (st && st.key && st.on !== false) document.documentElement.dataset.stage = st.key;
+				// A language address (/de/...) is already prerendered in that language: it wins
+				// over the remembered one and nothing waits. Keep this list in step with LOCALES.
+				var inUrl = /^\/(zh-TW|zh|ja|ko|vi|th|id|tr|ru|pt|es|fr|de|it|pl|ms|ar)(\/|$)/.test(location.pathname);
+				if (lang && lang !== 'en' && !inUrl) {
+					document.documentElement.lang = lang;
+					if (lang === 'ar') document.documentElement.dir = 'rtl';
+					document.documentElement.classList.add('i18n-wait');
+					setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 2500);
+				}
+			} catch (e) {}
+		</script>
+		<style>
+			.i18n-wait body > div:last-child { visibility: hidden; }
+			html[data-stage] .stage-question { display: none; }
+			html.embed .site-chrome, html.embed .site-backdrop, html.embed .embed-hide { display: none !important; }
+			html[data-stage='early'] [data-stage-pill='early']:not([data-hub]), html[data-stage='kvk1'] [data-stage-pill='kvk1']:not([data-hub]), html[data-stage='kvk2'] [data-stage-pill='kvk2']:not([data-hub]), html[data-stage='kvk3'] [data-stage-pill='kvk3']:not([data-hub]), html[data-stage='soc'] [data-stage-pill='soc']:not([data-hub]) { background: #54b0e4; color: #fff; }
+			html[data-stage='early'] [data-stage-pill='early'][data-hub]:not([data-live]), html[data-stage='kvk1'] [data-stage-pill='kvk1'][data-hub]:not([data-live]), html[data-stage='kvk2'] [data-stage-pill='kvk2'][data-hub]:not([data-live]), html[data-stage='kvk3'] [data-stage-pill='kvk3'][data-hub]:not([data-live]), html[data-stage='soc'] [data-stage-pill='soc'][data-hub]:not([data-live]) { background: rgba(255,255,255,.09); color: #fff; }
+			html[data-stage] [data-stage-pill='current']:not([data-live]) { background: transparent; box-shadow: none; color: #969ba6; }
+			#intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+			.no-intro #intro { display: none; }
+			#intro .half { position: absolute; left: 0; right: 0; height: 50.5%; background: #0d0e12; transition: transform .9s cubic-bezier(.77, 0, .18, 1); }
+			#intro .top { top: 0; }
+			#intro .bottom { bottom: 0; }
+			#intro .stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .35s ease, transform .9s cubic-bezier(.77, 0, .18, 1); }
+			#intro .slash { position: absolute; left: 50%; top: 50%; width: 140vmax; height: 2px; transform-origin: center; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55) 45%, #fff 50%, rgba(255, 255, 255, .55) 55%, transparent); opacity: 0; }
+			#intro .s1 { transform: translate(-50%, -50%) rotate(-24deg) scaleX(0); }
+			#intro.go .s1 { animation: rh-slash .55s .05s cubic-bezier(.6, 0, .2, 1) forwards; }
+			#intro .s2 { transform: translate(-50%, -50%) rotate(24deg) scaleX(0); }
+			#intro.go .s2 { animation: rh-slash2 .55s .22s cubic-bezier(.6, 0, .2, 1) forwards; }
+			#intro .word { display: flex; font-family: 'Bowlby One', system-ui, sans-serif; font-size: clamp(44px, 12vw, 104px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; overflow: hidden; padding: .08em .05em; }
+			#intro .word span { display: inline-block; color: #fff; transform: translateY(110%) rotate(8deg); }
+			#intro.go .word span { animation: rh-rise .7s cubic-bezier(.2, .9, .25, 1.15) forwards; }
+			#intro .word span.hub { color: #54b0e4; }
+			#intro.go .word span:nth-child(1) { animation-delay: .45s; }
+			#intro.go .word span:nth-child(2) { animation-delay: .51s; }
+			#intro.go .word span:nth-child(3) { animation-delay: .57s; }
+			#intro.go .word span:nth-child(4) { animation-delay: .66s; }
+			#intro.go .word span:nth-child(5) { animation-delay: .72s; }
+			#intro.go .word span:nth-child(6) { animation-delay: .78s; }
+			#intro .bar { margin-top: 22px; width: min(220px, 50vw); height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; opacity: 0; }
+			#intro.go .bar { animation: rh-fade .3s .9s forwards; }
+			#intro .bar i { display: block; height: 100%; width: 100%; border-radius: 3px; background: linear-gradient(90deg, #54b0e4, #97d1f0); transform: translateX(-100%); }
+			#intro.go .bar i { animation: rh-load 1.1s .95s cubic-bezier(.4, 0, .2, 1) forwards; }
+			#intro .tag { margin-top: 16px; font: 600 12px/1 system-ui, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #969ba6; opacity: 0; }
+			#intro.go .tag { animation: rh-fade .5s 1.05s forwards; }
+			#intro.done .top { transform: translateY(-101%); }
+			#intro.done .bottom { transform: translateY(101%); }
+			#intro.done .stage { opacity: 0; transform: scale(1.08); }
+			@keyframes rh-slash { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(-24deg) scaleX(0); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-24deg) scaleX(1); } }
+			@keyframes rh-slash2 { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(24deg) scaleX(0); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(24deg) scaleX(1); } }
+			@keyframes rh-rise { to { transform: translateY(0) rotate(0); } }
+			@keyframes rh-fade { to { opacity: 1; } }
+			@keyframes rh-load { to { transform: translateX(0); } }
+			@media (prefers-reduced-motion: reduce) {
+				#intro .slash, #intro .bar { display: none; }
+				#intro .word span, #intro .tag { transform: none; opacity: 0; }
+				#intro.go .word span, #intro.go .tag { animation: rh-fade .3s forwards; }
+				#intro .half, #intro .stage { transition: opacity .3s ease; }
+				#intro.done .top, #intro.done .bottom { transform: none; opacity: 0; }
+			}
+		</style>
+		<link href="/_app/immutable/entry/start.Daq69xMm.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BaNbYf_w.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BkrfJf_t.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/tcgCR71B.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DrC8gx9j.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CSkGYr0-.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/yJEVmVe5.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Czgf_zdx.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DYrviY11.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.ChTaOyo0.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/u-vAd85R.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.DPYAr5X7.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/OWQxo4Eb.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Cp9xNqcr.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B3biLNRq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CokQLfoX.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BBMO6f-i.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BMmn_fMv.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CXsq0yJq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/gzr1aT1p.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C3JdzKDs.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/5HY4sNTi.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/5s8__WZa.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CazGTIZs.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DhFiIOpb.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Co3CBS76.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BcThNuFq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C-jB1y-o.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/SsCMdyiM.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DELVPuOA.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B6LMEZUD.js" rel="modulepreload">
+		
+		<link href="/_app/immutable/assets/format.Dq_Y_Nre.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/LandMap.BieIqB_I.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.mv6S5rV7.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div id="intro" aria-hidden="true">
+			<div class="half top"></div>
+			<div class="half bottom"></div>
+			<div class="stage">
+				<div class="slash s1"></div>
+				<div class="slash s2"></div>
+				<div class="word"><span>R</span><span>o</span><span>k</span><span class="hub">H</span><span class="hub">u</span><span class="hub">b</span></div>
+				<div class="bar"><i></i></div>
+				<div class="tag">Rise of Kingdoms</div>
+			</div>
+		</div>
+		<script>
+			(function () {
+				var el = document.getElementById('intro');
+				if (!el || document.documentElement.classList.contains('no-intro')) return;
+				try { sessionStorage.setItem('rokhub:intro', '1'); } catch (e) {}
+				var start = Date.now(), MIN = 2100, MAX = 5000, gone = false, went = false;
+				function go() {
+					if (went) return;
+					went = true;
+					start = Date.now();
+					el.classList.add('go');
+				}
+				try { document.fonts.load('400 1em "Bowlby One"').then(go, go); } catch (e) { go(); }
+				setTimeout(go, 700);
+				function finish() {
+					if (gone) return;
+					gone = true;
+					el.classList.add('done');
+					setTimeout(function () { el.remove(); }, 1000);
+				}
+				function ready() { setTimeout(finish, Math.max(0, MIN - (Date.now() - start))); }
+				if (document.readyState === 'complete') ready();
+				else window.addEventListener('load', ready);
+				setTimeout(finish, MAX);
+			})();
+		</script>
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_vqka41 = {
+						base: "",
+						version: "1793562079061"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/_app/immutable/entry/start.Daq69xMm.js").then(async (kit) => {
+						kit.init(__sveltekit_vqka41);
+						const app = await import("/_app/immutable/entry/app.ChTaOyo0.js");
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

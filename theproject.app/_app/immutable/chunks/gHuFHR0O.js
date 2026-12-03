@@ -1,0 +1,1 @@
+import{U as e,V as t,_ as n,rt as r,t as i}from"Dm39xDHK.js";import"xihTtKlq.js";var a=e(`<span class="inline-block font-display leading-none tracking-wide uppercase select-none"><span class="text-ink">Rok</span><span class="text-accent">Hub</span></span>`);function o(e,o){let s=i(o,`size`,3,22);var c=a();r(()=>n(c,`font-size:${s()??``}px`)),t(e,c)}export{o as t};

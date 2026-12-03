@@ -1,0 +1,1 @@
+var e=`KingdomHub`,t=`/kingdomhub`;export{t as n,e as t};

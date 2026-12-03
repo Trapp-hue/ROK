@@ -1,0 +1,1 @@
+var e=(e,t)=>`/game/troops/${e}-${t}.webp`,t=e=>`/game/items/sculpture-${e}.webp`,n=(e,t)=>`/game/items/star-${e}-${t}.webp`,r={gem:`/game/items/gem.webp`};export{e as i,t as n,n as r,r as t};

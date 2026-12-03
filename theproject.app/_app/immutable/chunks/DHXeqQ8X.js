@@ -1,0 +1,1 @@
+import{U as e,V as t}from"Dm39xDHK.js";import"xihTtKlq.js";var n=e(`<div class="sky svelte-cr5dyt" aria-hidden="true"><div class="stars svelte-cr5dyt"></div></div>`);function r(e){var r=n();t(e,r)}export{r as t};
